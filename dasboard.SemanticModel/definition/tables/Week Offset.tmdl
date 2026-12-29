@@ -1,0 +1,26 @@
+table 'Week Offset'
+	lineageTag: 8d85866a-ff5d-4623-af5e-1a8310a05681
+
+	measure 'Week Offset Value' = SELECTEDVALUE('Week Offset'[Week Offset])
+		formatString: 0
+		lineageTag: 54e79724-063c-48fc-bf56-0c5f6c7fa954
+
+	column 'Week Offset'
+		formatString: 0
+		lineageTag: ab75cf7c-930c-4f86-a35b-87a8a621e725
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Week Offset' = calculated
+		mode: import
+		source = GENERATESERIES(0, 12, 1)
+
+	annotation PBI_Id = a2cccf179fa34f26aa103902f579444e
+

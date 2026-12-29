@@ -25,11 +25,6 @@ table DimUser
 		summarizeBy: none
 		sourceColumn: first_seen_date
 
-		variation Variation
-			isDefault
-			relationship: 43a22b65-907e-448b-b753-8f3f58fbcaef
-			defaultHierarchy: LocalDateTable_07d44561-04cc-4c08-8494-292140a67bdc.'Jerarquía de fechas'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -40,11 +35,6 @@ table DimUser
 		lineageTag: 93c1a24a-f68c-4550-bad3-e1da19279cb0
 		summarizeBy: none
 		sourceColumn: last_seen_date
-
-		variation Variation
-			isDefault
-			relationship: 38a4c380-e6f0-4109-9e18-ca51cba96948
-			defaultHierarchy: LocalDateTable_5f1b540f-50d4-4120-9af1-13c8833b603e.'Jerarquía de fechas'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -57,11 +47,6 @@ table DimUser
 		summarizeBy: none
 		sourceColumn: cohort_week
 
-		variation Variation
-			isDefault
-			relationship: 3775c9c2-ad94-483a-9c57-9d253bbdabd7
-			defaultHierarchy: LocalDateTable_5d4c1a2b-1ceb-4e4e-9957-f4e73c597be5.'Jerarquía de fechas'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -72,11 +57,6 @@ table DimUser
 		lineageTag: d3a7b531-76b5-4025-9b2c-ee0e0c1166a0
 		summarizeBy: none
 		sourceColumn: cohort_month
-
-		variation Variation
-			isDefault
-			relationship: 6a41bd3e-e3b9-4f80-b185-97871b236c2d
-			defaultHierarchy: LocalDateTable_d63fdaa0-ad3b-4040-bf2e-5f3dcef3bdd7.'Jerarquía de fechas'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -112,9 +92,11 @@ table DimUser
 		mode: import
 		source =
 				let
-				    Origen = Parquet.Document(File.Contents("C:\Users\viole\ai-dashboard\data\model\DimUser.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				    Origen = Parquet.Document(File.Contents(DataFolder &"DimUser.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
 				in
 				    Origen
 
 	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
 

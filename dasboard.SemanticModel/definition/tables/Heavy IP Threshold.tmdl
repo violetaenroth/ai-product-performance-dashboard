@@ -1,0 +1,26 @@
+table 'Heavy IP Threshold'
+	lineageTag: a65b83c1-24a9-4039-91b6-65ffde72faa0
+
+	measure 'Heavy IP Threshold Value' = SELECTEDVALUE('Heavy IP Threshold'[Heavy IP Threshold], 500)
+		formatString: 0
+		lineageTag: 2d3245a9-e62d-4383-8ea9-bcefb42ad11d
+
+	column 'Heavy IP Threshold'
+		formatString: 0
+		lineageTag: cdfcd9d0-a999-4326-89f9-5545db200046
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Heavy IP Threshold' = calculated
+		mode: import
+		source = GENERATESERIES(100, 2000, 100)
+
+	annotation PBI_Id = c6998033a1a24da0b227c5fe6db317be
+

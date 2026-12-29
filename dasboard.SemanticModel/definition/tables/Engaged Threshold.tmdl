@@ -1,0 +1,26 @@
+table 'Engaged Threshold'
+	lineageTag: 3b0fb6b3-82f8-438c-98a8-c7cbea2aa71c
+
+	measure 'Engaged Threshold Value' = SELECTEDVALUE('Engaged Threshold'[Engaged Threshold], 3)
+		formatString: 0
+		lineageTag: bae6fe4d-613a-48c3-b988-15eac3328211
+
+	column 'Engaged Threshold'
+		formatString: 0
+		lineageTag: d322ce70-2e7a-45d3-a263-a45564f509e1
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Engaged Threshold' = calculated
+		mode: import
+		source = GENERATESERIES(2, 10, 1)
+
+	annotation PBI_Id = d983cfc115794fbdabbf4f68ead486d9
+

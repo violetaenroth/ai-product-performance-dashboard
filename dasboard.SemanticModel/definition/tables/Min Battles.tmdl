@@ -1,0 +1,26 @@
+table 'Min Battles'
+	lineageTag: c3dabc2c-22e9-4443-987e-ade77128eea6
+
+	measure 'Min Battles Value' = SELECTEDVALUE('Min Battles'[Min Battles], 100)
+		formatString: 0
+		lineageTag: 32250a6d-6d95-4c25-b63e-05528b0cc8f4
+
+	column 'Min Battles'
+		formatString: 0
+		lineageTag: e2f17a96-317c-4611-bddc-cf6678330d1c
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Min Battles' = calculated
+		mode: import
+		source = GENERATESERIES(0, 1000, 50)
+
+	annotation PBI_Id = f4ac639dede841acb81f290a810663c7
+

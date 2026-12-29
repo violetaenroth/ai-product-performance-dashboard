@@ -8,9 +8,9 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation __PBI_TimeIntelligenceEnabled = 1
+annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["DimCountry","DimLanguage","DimModel","DimOpponent","DimPromptType","DimUser","FactArenaResult","FactConversation","FactHFSnapshot","DimDate","_Measures"]
+annotation PBI_QueryOrder = ["DimCountry","DimLanguage","DimModel","DimOpponent","DimPromptType","DimUser","FactArenaResult","FactConversation","FactHFSnapshot","DimDate","_Measures","DataFolder"]
 
 annotation PBI_ProTooling = ["CalcGroup","DevMode"]
 
@@ -20,20 +20,16 @@ ref table DimModel
 ref table DimOpponent
 ref table DimPromptType
 ref table DimUser
-ref table DateTableTemplate_23940683-3902-4ea9-a161-3903609384a8
-ref table LocalDateTable_07d44561-04cc-4c08-8494-292140a67bdc
-ref table LocalDateTable_5f1b540f-50d4-4120-9af1-13c8833b603e
-ref table LocalDateTable_5d4c1a2b-1ceb-4e4e-9957-f4e73c597be5
-ref table LocalDateTable_d63fdaa0-ad3b-4040-bf2e-5f3dcef3bdd7
 ref table FactArenaResult
 ref table FactConversation
 ref table FactHFSnapshot
-ref table LocalDateTable_ce5825ef-8077-4373-82ab-e5392d23ac9b
 ref table DimDate
-ref table LocalDateTable_05ed59bf-4aec-47e4-b224-4c85bd1c1afa
-ref table LocalDateTable_6086a37c-966a-476c-a2f0-33924989c8ba
-ref table LocalDateTable_dd0ada3e-365d-41fa-861e-644459bb8ba6
 ref table _Measures
+ref table 'Week Offset'
+ref table 'Engaged Threshold'
+ref table 'Heavy IP Threshold'
+ref table 'Min Battles'
+ref table 'Top N'
 
 ref cultureInfo es-MX
 

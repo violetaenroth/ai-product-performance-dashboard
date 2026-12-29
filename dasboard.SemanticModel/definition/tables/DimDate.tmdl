@@ -1,5 +1,6 @@
 table DimDate
 	lineageTag: 96d91bc9-9552-483c-b400-015cdb4f3110
+	dataCategory: Time
 
 	column date_key
 		dataType: int64
@@ -12,15 +13,11 @@ table DimDate
 
 	column date
 		dataType: dateTime
+		isKey
 		formatString: dd/mm/yyyy
 		lineageTag: 9d58fa12-dd04-43cb-a90e-720cdb833cdf
 		summarizeBy: none
 		sourceColumn: date
-
-		variation Variation
-			isDefault
-			relationship: 0bd75b6d-4a7b-473b-989f-5144d3f6e071
-			defaultHierarchy: LocalDateTable_05ed59bf-4aec-47e4-b224-4c85bd1c1afa.'Jerarquía de fechas'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -78,11 +75,6 @@ table DimDate
 		summarizeBy: none
 		sourceColumn: month_start
 
-		variation Variation
-			isDefault
-			relationship: 483352d2-74ab-42b4-8658-72693e57fa1e
-			defaultHierarchy: LocalDateTable_6086a37c-966a-476c-a2f0-33924989c8ba.'Jerarquía de fechas'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -93,11 +85,6 @@ table DimDate
 		lineageTag: a9273579-5834-4621-8c9a-74dfeb2eeb9f
 		summarizeBy: none
 		sourceColumn: week_start
-
-		variation Variation
-			isDefault
-			relationship: 8eed992d-6b35-4305-b0cd-32e7c6ed1fc4
-			defaultHierarchy: LocalDateTable_dd0ada3e-365d-41fa-861e-644459bb8ba6.'Jerarquía de fechas'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -142,9 +129,12 @@ table DimDate
 		mode: import
 		source =
 				let
-				    Source = Parquet.Document(File.Contents("C:\Users\viole\ai-dashboard\data\model\DimDate.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				    Source = Parquet.Document(
+				    File.Contents(DataFolder & "DimDate.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
 				in
 				    Source
 
 	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
 

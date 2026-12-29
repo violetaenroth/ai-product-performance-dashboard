@@ -1,0 +1,8 @@
+/// Folder with the parquet files from transform.py, ending in \
+expression DataFolder = "C:\ai-dashboard-data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f10efc87-d132-4e8e-85d8-72e257c79264
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

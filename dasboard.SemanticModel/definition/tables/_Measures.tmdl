@@ -33,7 +33,7 @@ table _Measures
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Avg Turns' = AVERAGE(FactConversation[turns])
-		formatString: 0
+		formatString: 0.0
 		displayFolder: Product health
 		lineageTag: 9433409c-31f3-4b0e-837d-cc921e15ea72
 
@@ -63,6 +63,228 @@ table _Measures
 		formatString: 0
 		displayFolder: Product health
 		lineageTag: 9bc6fdb2-a242-4be1-bb08-891b89273368
+
+	/// Arena results, counted once per side of a vote (2 per vote).
+	measure Battles = COUNTROWS ( FactArenaResult )
+		formatString: #,0
+		displayFolder: Model quality
+		lineageTag: 7096dbb0-b947-432d-bd22-31337f3c8242
+
+	/// Battles won.
+	measure Wins = CALCULATE ( [Battles], FactArenaResult[result] = "win" )
+		formatString: #,0
+		displayFolder: Model quality
+		lineageTag: 626f9877-e5ca-4d8e-9c52-65e66e6107f6
+
+	/// Battles lost.
+	measure Losses = CALCULATE ( [Battles], FactArenaResult[result] = "loss" )
+		formatString: #,0
+		displayFolder: Model quality
+		lineageTag: ce9e6f4e-ff59-4f25-bbe6-21c645a5561c
+
+	/// Battles tied.
+	measure Ties = CALCULATE ( [Battles], FactArenaResult[result] = "tie" )
+		formatString: #,0
+		displayFolder: Model quality
+		lineageTag: c7aeeff2-41ea-43ab-8cf4-0b5f0e75efb8
+
+	/// Battles where voters rated both answers bad.
+	measure 'Both Bad' = CALCULATE ( [Battles], FactArenaResult[result] = "both_bad" )
+		formatString: #,0
+		displayFolder: Model quality
+		lineageTag: 748686ab-9aa3-44b4-bf23-b9fd55d0e4e1
+
+	/// Battles with a winner (wins + losses). Ties and both-bad are excluded.
+	measure 'Decided Battles' = [Wins] + [Losses]
+		formatString: #,0
+		displayFolder: Model quality
+		lineageTag: 810408e0-0966-4caf-bf5f-f80f7998fba0
+
+	/// Wins divided by decided battles (wins + losses). Ties and both-bad are excluded.
+	measure 'Win Rate' = DIVIDE ( [Wins], [Decided Battles] )
+		formatString: 0.0%
+		displayFolder: Model quality
+		lineageTag: b6bf7c97-636d-4fe2-8e90-9e37791cec6f
+
+	/// Share of all battles that ended in a tie.
+	measure 'Tie Rate' = DIVIDE ( [Ties], [Battles] )
+		formatString: 0.0%
+		displayFolder: Model quality
+		lineageTag: d8d35e7b-0985-4a60-abdc-b056fb54f127
+
+	/// Share of all battles where both answers were rated bad.
+	measure 'Both Bad Rate' = DIVIDE ( [Both Bad], [Battles] )
+		formatString: 0.0%
+		displayFolder: Model quality
+		lineageTag: 84f3cb68-19bc-418f-b802-2fb564899798
+
+	/// Average length of the model's answer in tokens.
+	measure 'Avg Output Tokens' = AVERAGE ( FactArenaResult[output_tokens] )
+		formatString: #,0
+		displayFolder: Model quality
+		lineageTag: c9b87f2b-148c-44a3-a232-bfca4de88a75
+
+	/// Rank by number of battles among the models in the current selection (1 = most battles).
+	measure 'Battle Rank' = RANKX ( ALLSELECTED ( DimModel[model_name] ), [Battles], , DESC, DENSE )
+		formatString: 0
+		displayFolder: Model quality
+		lineageTag: 97055003-4759-4b00-ad11-09e02b5d3e75
+
+	/// Hub downloads in the last 30 days, from the latest snapshot only. Snapshots are never summed across dates.
+	measure 'Downloads (30d)' =
+			
+			VAR LastSnapshot = MAX ( FactHFSnapshot[date_key] )
+			RETURN CALCULATE ( SUM ( FactHFSnapshot[downloads_30d] ), FactHFSnapshot[date_key] = LastSnapshot )
+		formatString: #,0
+		displayFolder: Adoption
+		lineageTag: 83de4859-dd2f-4b62-9886-8c6dc4fcece0
+
+	/// Hub likes in the latest snapshot only.
+	measure Likes =
+			
+			VAR LastSnapshot = MAX ( FactHFSnapshot[date_key] )
+			RETURN CALCULATE ( SUM ( FactHFSnapshot[likes] ), FactHFSnapshot[date_key] = LastSnapshot )
+		formatString: #,0
+		displayFolder: Adoption
+		lineageTag: ff73b717-c534-49aa-b009-3de52c68601f
+
+	/// Share of the 30-day downloads of the models in the current selection.
+	measure 'Download Share' = DIVIDE ( [Downloads (30d)], CALCULATE ( [Downloads (30d)], ALLSELECTED ( DimModel ) ) )
+		formatString: 0.0%
+		displayFolder: Adoption
+		lineageTag: c4e6417d-4f87-4130-9320-51b15aca7e97
+
+	/// Hub downloads since the repository was created, latest snapshot only.
+	measure 'Downloads (All Time)' =
+			
+			VAR LastSnapshot = MAX ( FactHFSnapshot[date_key] )
+			RETURN CALCULATE ( SUM ( FactHFSnapshot[downloads_all_time] ), FactHFSnapshot[date_key] = LastSnapshot )
+		formatString: #,0
+		displayFolder: Adoption
+		lineageTag: bbc04a3b-0d05-435f-91db-34dd6394bd1b
+
+	/// Number of Hub repositories in the latest snapshot.
+	measure Repositories =
+			
+			VAR LastSnapshot = MAX ( FactHFSnapshot[date_key] )
+			RETURN CALCULATE ( COUNTROWS ( FactHFSnapshot ), FactHFSnapshot[date_key] = LastSnapshot )
+		formatString: #,0
+		displayFolder: Adoption
+		lineageTag: 696d080f-3397-4bbf-9abc-6aa882ebbd45
+
+	/// Estimated from character counts, so a lower bound: history resent on each turn is ignored. Token estimate times the model's list price per 1M tokens (WildChat).
+	measure 'Est. Cost (USD)' =
+			
+			SUMX (
+			    VALUES ( DimModel[model_key] ),
+			    VAR InPrice  = CALCULATE ( MAX ( DimModel[input_price_per_1m] ) )
+			    VAR OutPrice = CALCULATE ( MAX ( DimModel[output_price_per_1m] ) )
+			    RETURN
+			        ( CALCULATE ( SUM ( FactConversation[est_input_tokens] ) ) * InPrice
+			        + CALCULATE ( SUM ( FactConversation[est_output_tokens] ) ) * OutPrice ) / 1e6
+			)
+		formatString: $#,0.00
+		displayFolder: Cost
+		lineageTag: ea92fe0c-3287-4d21-903c-dd769f94746e
+
+	/// Estimated cost divided by conversations.
+	measure 'Est. Cost per Conversation' = DIVIDE ( [Est. Cost (USD)], [Conversations] )
+		formatString: $#,0.0000
+		displayFolder: Cost
+		lineageTag: 8f581d71-5591-438a-b661-a0dd1b199103
+
+	/// Estimated cost divided by active users.
+	measure 'Est. Cost per Active User' = DIVIDE ( [Est. Cost (USD)], [Active Users] )
+		formatString: $#,0.00
+		displayFolder: Cost
+		lineageTag: 8f100e33-f41d-4ce1-bc7b-fa534ad30379
+
+	/// Estimated input plus output tokens per conversation (WildChat). A lower bound.
+	measure 'Tokens per Conversation' = DIVIDE ( SUM ( FactConversation[est_input_tokens] ) + SUM ( FactConversation[est_output_tokens] ), [Conversations] )
+		formatString: #,0
+		displayFolder: Cost
+		lineageTag: 1860cecd-33fb-4b79-b629-629bfc938d42
+
+	/// Arena tokens times the model's list price per 1M tokens. Blank until prices are filled in models.csv.
+	measure 'Arena Est. Cost (USD)' =
+			
+			SUMX (
+			    VALUES ( DimModel[model_key] ),
+			    VAR InPrice  = CALCULATE ( MAX ( DimModel[input_price_per_1m] ) )
+			    VAR OutPrice = CALCULATE ( MAX ( DimModel[output_price_per_1m] ) )
+			    RETURN
+			        ( CALCULATE ( SUM ( FactArenaResult[input_tokens] ) ) * InPrice
+			        + CALCULATE ( SUM ( FactArenaResult[output_tokens] ) ) * OutPrice ) / 1e6
+			)
+		formatString: $#,0.00
+		displayFolder: Cost
+		lineageTag: 8793e5fa-e611-400b-a017-c9e1f0075504
+
+	/// Arena estimated cost divided by distinct votes (each vote is stored once per side).
+	measure 'Arena Cost per Vote' = DIVIDE ( [Arena Est. Cost (USD)], DISTINCTCOUNT ( FactArenaResult[vote_id] ) )
+		formatString: $#,0.0000
+		displayFolder: Cost
+		lineageTag: 046a1264-db03-4e5e-b822-3aa737b62e7e
+
+	/// Share of conversations with at least the number of turns set in Engaged Threshold (default 3).
+	measure 'Engaged Conv %' =
+			
+			VAR MinTurns = SELECTEDVALUE ( 'Engaged Threshold'[Engaged Threshold], 3 )
+			RETURN DIVIDE ( CALCULATE ( [Conversations], FactConversation[turns] >= MinTurns ), [Conversations] )
+		formatString: 0.0%
+		displayFolder: Product health
+		lineageTag: 8256a4a8-de69-43aa-95de-a759a59e8552
+
+	/// Share of a weekly cohort's users (first seen that week) who are active again N weeks later. Needs one cohort week and one Week Offset; blank until the week is complete.
+	measure 'Retention %' =
+			
+			VAR WeekN        = SELECTEDVALUE ( 'Week Offset'[Week Offset] )
+			VAR CohortStart  = SELECTEDVALUE ( DimUser[cohort_week] )
+			VAR CohortSize   = COUNTROWS ( DimUser )
+			VAR PeriodStart  = CohortStart + 7 * WeekN
+			VAR LastDataDay  = CALCULATE ( MAX ( DimUser[last_seen_date] ), REMOVEFILTERS ( DimUser ) )
+			VAR ActiveInWeek =
+			    CALCULATE (
+			        DISTINCTCOUNT ( FactConversation[user_key] ),
+			        REMOVEFILTERS ( DimDate ),
+			        DimDate[date] >= PeriodStart,
+			        DimDate[date] <  PeriodStart + 7
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( CohortStart ) && NOT ISBLANK ( WeekN ) && PeriodStart + 6 <= LastDataDay,
+			        DIVIDE ( ActiveInWeek, CohortSize )
+			    )
+		formatString: 0.0%
+		displayFolder: Product health
+		lineageTag: 73c202d2-45c6-4603-a77f-e17b3c34c837
+
+	/// Unweighted average of week-1 retention across the weekly cohorts in view: each cohort counts equally, whatever its size.
+	measure 'Retention W1' = AVERAGEX ( VALUES ( DimUser[cohort_week] ), CALCULATE ( [Retention %], 'Week Offset'[Week Offset] = 1 ) )
+		formatString: 0.0%
+		displayFolder: Product health
+		lineageTag: 095ab099-0198-4594-a5fe-81184852ed26
+
+	/// Unweighted average of week-4 retention across the weekly cohorts in view: each cohort counts equally, whatever its size.
+	measure 'Retention W4' = AVERAGEX ( VALUES ( DimUser[cohort_week] ), CALCULATE ( [Retention %], 'Week Offset'[Week Offset] = 4 ) )
+		formatString: 0.0%
+		displayFolder: Product health
+		lineageTag: e0bb7f29-7773-46f0-9aff-692ca11d27de
+
+	/// Win Rate, blank when decided battles are below the Min Battles parameter (default 100).
+	measure 'Win Rate (Min Sample)' =
+			
+			VAR MinBattles = SELECTEDVALUE ( 'Min Battles'[Min Battles], 100 )
+			RETURN IF ( [Decided Battles] >= MinBattles, [Win Rate] )
+		formatString: 0.0%
+		displayFolder: Model quality
+		lineageTag: ca9a9747-16af-4226-b972-78472b791367
+
+	/// 1 when the model is among the Top N by number of battles (default 15). Use as a visual filter: is 1.
+	measure 'Is Top N' = IF ( [Battle Rank] <= SELECTEDVALUE ( 'Top N'[Top N], 15 ), 1 )
+		formatString: 0
+		displayFolder: Model quality
+		lineageTag: 2b55f945-877c-4618-92b4-e4fc05161316
 
 	column Column1
 		dataType: string
