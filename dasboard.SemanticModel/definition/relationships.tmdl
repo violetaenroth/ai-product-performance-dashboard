@@ -1,0 +1,88 @@
+relationship 43a22b65-907e-448b-b753-8f3f58fbcaef
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimUser.first_seen_date
+	toColumn: LocalDateTable_07d44561-04cc-4c08-8494-292140a67bdc.Date
+
+relationship 38a4c380-e6f0-4109-9e18-ca51cba96948
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimUser.last_seen_date
+	toColumn: LocalDateTable_5f1b540f-50d4-4120-9af1-13c8833b603e.Date
+
+relationship 3775c9c2-ad94-483a-9c57-9d253bbdabd7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimUser.cohort_week
+	toColumn: LocalDateTable_5d4c1a2b-1ceb-4e4e-9957-f4e73c597be5.Date
+
+relationship 6a41bd3e-e3b9-4f80-b185-97871b236c2d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimUser.cohort_month
+	toColumn: LocalDateTable_d63fdaa0-ad3b-4040-bf2e-5f3dcef3bdd7.Date
+
+relationship AutoDetected_a53ee493-cea9-45d2-aabb-d782126b9b12
+	fromColumn: FactArenaResult.language_key
+	toColumn: DimLanguage.language_key
+
+relationship AutoDetected_4eaa504f-ce20-41e9-8890-a899f8abe334
+	fromColumn: FactArenaResult.model_key
+	toColumn: DimModel.model_key
+
+relationship AutoDetected_ea2f009f-6797-4629-86d2-a6ba9c03defc
+	fromColumn: FactArenaResult.opponent_key
+	toColumn: DimOpponent.opponent_key
+
+relationship AutoDetected_ccf14a8a-c6ae-4d59-944e-f23f27b9f174
+	fromColumn: FactArenaResult.prompt_type_key
+	toColumn: DimPromptType.prompt_type_key
+
+relationship AutoDetected_2a1c811d-0a53-49d9-9b8c-17f807f3c0f1
+	fromColumn: FactConversation.country_key
+	toColumn: DimCountry.country_key
+
+relationship AutoDetected_4e8409a9-739e-4f2c-8059-82fdd9cbe8ca
+	fromColumn: FactConversation.language_key
+	toColumn: DimLanguage.language_key
+
+relationship AutoDetected_cffcb13e-7b5e-42af-ab18-5bc2719def0b
+	fromColumn: FactConversation.model_key
+	toColumn: DimModel.model_key
+
+relationship AutoDetected_2d52e8f6-ce22-4be9-aa8c-5e45a472d9c6
+	fromColumn: FactConversation.user_key
+	toColumn: DimUser.user_key
+
+relationship 24ffb71a-1829-4c5c-8438-5481ed747ecf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactHFSnapshot.repo_created_date
+	toColumn: LocalDateTable_ce5825ef-8077-4373-82ab-e5392d23ac9b.Date
+
+relationship AutoDetected_1a8c4404-e4bc-41f8-84fb-0aab199450ab
+	fromColumn: FactHFSnapshot.model_key
+	toColumn: DimModel.model_key
+
+relationship 0bd75b6d-4a7b-473b-989f-5144d3f6e071
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.date
+	toColumn: LocalDateTable_05ed59bf-4aec-47e4-b224-4c85bd1c1afa.Date
+
+relationship 483352d2-74ab-42b4-8658-72693e57fa1e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.month_start
+	toColumn: LocalDateTable_6086a37c-966a-476c-a2f0-33924989c8ba.Date
+
+relationship 8eed992d-6b35-4305-b0cd-32e7c6ed1fc4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.week_start
+	toColumn: LocalDateTable_dd0ada3e-365d-41fa-861e-644459bb8ba6.Date
+
+relationship AutoDetected_e72a4791-2268-48e8-9d4a-3eadda04a3ed
+	fromColumn: FactArenaResult.date_key
+	toColumn: DimDate.date_key
+
+relationship AutoDetected_4a169e94-bbd4-4074-920d-53972e7c4b55
+	fromColumn: FactConversation.date_key
+	toColumn: DimDate.date_key
+
+relationship AutoDetected_2b5f1c90-f5fe-42d3-97dc-6cf36f74c5ea
+	fromColumn: FactHFSnapshot.date_key
+	toColumn: DimDate.date_key
+

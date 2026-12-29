@@ -1,0 +1,191 @@
+table FactConversation
+	lineageTag: 89a73d47-882b-4da4-873f-5738afd22cdd
+
+	column conversation_key
+		dataType: int64
+		formatString: 0
+		lineageTag: a1522298-a4b6-4085-beb0-7963944189d4
+		summarizeBy: sum
+		sourceColumn: conversation_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column conversation_hash
+		dataType: string
+		lineageTag: 719d90c0-f87d-4d57-b943-eef2ee2f2987
+		summarizeBy: none
+		sourceColumn: conversation_hash
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c632b97-bbe5-4a53-9eca-4d9f2526c4e2
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column hour_utc
+		dataType: int64
+		formatString: 0
+		lineageTag: 479a1fa4-d146-4c1d-bc79-fe5d27ad8991
+		summarizeBy: sum
+		sourceColumn: hour_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 58d2882e-8b59-41b3-ac31-bd87809d4f8d
+		summarizeBy: none
+		sourceColumn: user_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ac83bab-3002-444d-968d-a11c7056cd28
+		summarizeBy: none
+		sourceColumn: model_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column language_key
+		dataType: int64
+		formatString: 0
+		lineageTag: eb71ca67-4144-4667-a802-eb58d56896ab
+		summarizeBy: none
+		sourceColumn: language_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 9342cf34-8f50-4236-b9fc-8bb34e89a177
+		summarizeBy: none
+		sourceColumn: country_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 69570213-0675-4173-b7b2-357fec6ec4ad
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column turns
+		dataType: int64
+		formatString: 0
+		lineageTag: fdb51c1e-38e4-4abf-ba05-fc2764c9a507
+		summarizeBy: sum
+		sourceColumn: turns
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_chars
+		dataType: int64
+		formatString: 0
+		lineageTag: 0dc77758-9632-489a-925d-46b2cb2d30c7
+		summarizeBy: sum
+		sourceColumn: user_chars
+
+		annotation SummarizationSetBy = Automatic
+
+	column assistant_chars
+		dataType: int64
+		formatString: 0
+		lineageTag: 66f69422-9f4c-4370-89b5-7cb841f1a8eb
+		summarizeBy: sum
+		sourceColumn: assistant_chars
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_words
+		dataType: int64
+		formatString: 0
+		lineageTag: 0276f497-4467-4b7f-92ba-24bf8e07408b
+		summarizeBy: sum
+		sourceColumn: user_words
+
+		annotation SummarizationSetBy = Automatic
+
+	column assistant_words
+		dataType: int64
+		formatString: 0
+		lineageTag: 8262b913-4a6c-417d-9482-a020f8ca971b
+		summarizeBy: sum
+		sourceColumn: assistant_words
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_prompt_words
+		dataType: int64
+		formatString: 0
+		lineageTag: 63865c54-e1f1-4b1c-9e8a-bdafa9722452
+		summarizeBy: sum
+		sourceColumn: first_prompt_words
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_input_tokens
+		dataType: int64
+		formatString: 0
+		lineageTag: 99489e3e-eac8-4edc-9add-4219dcf65945
+		summarizeBy: sum
+		sourceColumn: est_input_tokens
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_output_tokens
+		dataType: int64
+		formatString: 0
+		lineageTag: 49c1d813-2834-4bb6-aa47-74b46517fcf4
+		summarizeBy: sum
+		sourceColumn: est_output_tokens
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_redacted
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: aef1875b-cb0c-45e1-b55a-ba8b13beb529
+		summarizeBy: none
+		sourceColumn: is_redacted
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_toxic
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 83ec3ed2-6232-4abf-930f-9c0277d73e05
+		summarizeBy: none
+		sourceColumn: is_toxic
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_openai_flag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 31369c44-10ee-47f7-a19c-e9e26a86ccd3
+		summarizeBy: none
+		sourceColumn: has_openai_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactConversation = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents("C:\Users\viole\ai-dashboard\data\model\FactConversation.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

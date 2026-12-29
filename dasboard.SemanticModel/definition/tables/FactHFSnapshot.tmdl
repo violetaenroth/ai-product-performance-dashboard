@@ -1,0 +1,74 @@
+table FactHFSnapshot
+	lineageTag: 58b2ac6b-e60f-4f72-b3e2-546da5bed54a
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 0df99579-73b7-4739-bcf3-83ec8cff959a
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ab51bab-8d05-43f3-95b0-37cd0f42e449
+		summarizeBy: none
+		sourceColumn: model_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column downloads_30d
+		dataType: int64
+		formatString: 0
+		lineageTag: 330fc825-72e6-4b43-9d17-fa82fae2ce17
+		summarizeBy: sum
+		sourceColumn: downloads_30d
+
+		annotation SummarizationSetBy = Automatic
+
+	column downloads_all_time
+		dataType: int64
+		formatString: 0
+		lineageTag: a2fef1cc-d7a8-48b7-a75d-9cfd763db0ca
+		summarizeBy: sum
+		sourceColumn: downloads_all_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column likes
+		dataType: int64
+		formatString: 0
+		lineageTag: cae813c7-6e52-4d7b-bb7c-894d5d8620e8
+		summarizeBy: sum
+		sourceColumn: likes
+
+		annotation SummarizationSetBy = Automatic
+
+	column repo_created_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6c3c4980-982e-4c83-b95d-163a2454b4ec
+		summarizeBy: none
+		sourceColumn: repo_created_date
+
+		variation Variation
+			isDefault
+			relationship: 24ffb71a-1829-4c5c-8438-5481ed747ecf
+			defaultHierarchy: LocalDateTable_ce5825ef-8077-4373-82ab-e5392d23ac9b.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition FactHFSnapshot = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents("C:\Users\viole\ai-dashboard\data\model\FactHFSnapshot.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

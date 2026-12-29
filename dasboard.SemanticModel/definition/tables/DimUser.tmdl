@@ -1,0 +1,120 @@
+table DimUser
+	lineageTag: 8881cdd7-4444-43e9-a056-deb0e4bd9d94
+
+	column user_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c120dcab-5336-45bc-9df6-2dfba5a1ea9e
+		summarizeBy: none
+		sourceColumn: user_key
+
+		annotation SummarizationSetBy = User
+
+	column hashed_ip
+		dataType: string
+		lineageTag: 7c1bd5cd-0f66-4728-80b7-a14eec510abd
+		summarizeBy: none
+		sourceColumn: hashed_ip
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_seen_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 63d930d0-c880-4b75-b02b-aff434a9da54
+		summarizeBy: none
+		sourceColumn: first_seen_date
+
+		variation Variation
+			isDefault
+			relationship: 43a22b65-907e-448b-b753-8f3f58fbcaef
+			defaultHierarchy: LocalDateTable_07d44561-04cc-4c08-8494-292140a67bdc.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_seen_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 93c1a24a-f68c-4550-bad3-e1da19279cb0
+		summarizeBy: none
+		sourceColumn: last_seen_date
+
+		variation Variation
+			isDefault
+			relationship: 38a4c380-e6f0-4109-9e18-ca51cba96948
+			defaultHierarchy: LocalDateTable_5f1b540f-50d4-4120-9af1-13c8833b603e.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cohort_week
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 777208e9-11c7-4882-b1b6-e17c247390ea
+		summarizeBy: none
+		sourceColumn: cohort_week
+
+		variation Variation
+			isDefault
+			relationship: 3775c9c2-ad94-483a-9c57-9d253bbdabd7
+			defaultHierarchy: LocalDateTable_5d4c1a2b-1ceb-4e4e-9957-f4e73c597be5.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cohort_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d3a7b531-76b5-4025-9b2c-ee0e0c1166a0
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+		variation Variation
+			isDefault
+			relationship: 6a41bd3e-e3b9-4f80-b185-97871b236c2d
+			defaultHierarchy: LocalDateTable_d63fdaa0-ad3b-4040-bf2e-5f3dcef3bdd7.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column first_country
+		dataType: string
+		lineageTag: 637fbbae-b9ee-4c6f-ba3d-5f1977cb96d3
+		summarizeBy: none
+		sourceColumn: first_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column conversations
+		dataType: int64
+		formatString: 0
+		lineageTag: 00047908-49db-474b-aabb-089835c0ade5
+		summarizeBy: none
+		sourceColumn: conversations
+
+		annotation SummarizationSetBy = User
+
+	column is_heavy_ip
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2ddf57bd-a4aa-4cab-a2c0-af3c5ffc1c88
+		summarizeBy: none
+		sourceColumn: is_heavy_ip
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimUser = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents("C:\Users\viole\ai-dashboard\data\model\DimUser.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

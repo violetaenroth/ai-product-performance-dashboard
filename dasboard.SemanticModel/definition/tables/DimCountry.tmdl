@@ -1,0 +1,30 @@
+table DimCountry
+	lineageTag: c2cab877-27e6-4578-9928-b76e4dbc670b
+
+	column country_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 333861dc-61b2-4122-8cdc-8aef3c6bb145
+		summarizeBy: none
+		sourceColumn: country_key
+
+		annotation SummarizationSetBy = User
+
+	column country
+		dataType: string
+		lineageTag: 1fe937a0-f6da-4300-9e8a-7c59df6934fe
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCountry = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents("C:\Users\viole\ai-dashboard\data\model\DimCountry.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

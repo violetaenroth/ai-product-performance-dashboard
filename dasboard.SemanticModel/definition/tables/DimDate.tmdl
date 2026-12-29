@@ -1,0 +1,150 @@
+table DimDate
+	lineageTag: 96d91bc9-9552-483c-b400-015cdb4f3110
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 622f2b79-91b7-4f16-9ec7-519e96be05c6
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 9d58fa12-dd04-43cb-a90e-720cdb833cdf
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: 0bd75b6d-4a7b-473b-989f-5144d3f6e071
+			defaultHierarchy: LocalDateTable_05ed59bf-4aec-47e4-b224-4c85bd1c1afa.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 06f1aa6d-b085-4284-8f40-694e39cdd6a2
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: ab340154-4f28-42ad-923a-b07ae60bfff8
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 06d08373-c6a7-4b8f-a672-cced5aa106c6
+		summarizeBy: sum
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: ea40d178-067e-4b25-a4df-49b170813c7a
+		summarizeBy: none
+		sourceColumn: month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		dataType: string
+		lineageTag: 633deef9-cd13-4d53-8d53-630afc508782
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_start
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 271474be-0089-4567-87b5-8b70b6aec403
+		summarizeBy: none
+		sourceColumn: month_start
+
+		variation Variation
+			isDefault
+			relationship: 483352d2-74ab-42b4-8658-72693e57fa1e
+			defaultHierarchy: LocalDateTable_6086a37c-966a-476c-a2f0-33924989c8ba.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column week_start
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a9273579-5834-4621-8c9a-74dfeb2eeb9f
+		summarizeBy: none
+		sourceColumn: week_start
+
+		variation Variation
+			isDefault
+			relationship: 8eed992d-6b35-4305-b0cd-32e7c6ed1fc4
+			defaultHierarchy: LocalDateTable_dd0ada3e-365d-41fa-861e-644459bb8ba6.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column iso_week
+		dataType: int64
+		formatString: 0
+		lineageTag: c18dccf4-bd3a-4919-bbb7-1d35d0f6a91a
+		summarizeBy: sum
+		sourceColumn: iso_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 1db33a08-457a-49ec-9141-93472ef8810d
+		summarizeBy: sum
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: 6b18c936-35ad-4b01-a749-ef4389a4df49
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b7bbc76a-05d9-47bf-ad34-fb3d89957af4
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\Users\viole\ai-dashboard\data\model\DimDate.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

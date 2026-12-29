@@ -1,0 +1,127 @@
+table DimModel
+	lineageTag: 2938c506-8d14-4576-b25d-93185c1ac9bb
+
+	column model_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ad1fdbe-880e-45eb-9987-39ed106aa6fd
+		summarizeBy: none
+		sourceColumn: model_key
+
+		annotation SummarizationSetBy = User
+
+	column model_name
+		dataType: string
+		lineageTag: e071b136-200a-412e-974a-2f84498323a1
+		summarizeBy: none
+		sourceColumn: model_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column provider
+		dataType: string
+		lineageTag: 5e8fdfd1-723b-488e-94c8-2936155e6bdb
+		summarizeBy: none
+		sourceColumn: provider
+
+		annotation SummarizationSetBy = Automatic
+
+	column family
+		dataType: string
+		lineageTag: 4ab09c05-2462-419f-a07c-c32399891dd6
+		summarizeBy: none
+		sourceColumn: family
+
+		annotation SummarizationSetBy = Automatic
+
+	column open_weights
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 663d51fd-942b-437d-af1f-683481c5e340
+		summarizeBy: none
+		sourceColumn: open_weights
+
+		annotation SummarizationSetBy = Automatic
+
+	column input_price_per_1m
+		dataType: double
+		lineageTag: a652252f-3d1a-4c16-911f-252d0327411d
+		summarizeBy: none
+		sourceColumn: input_price_per_1m
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column output_price_per_1m
+		dataType: double
+		lineageTag: 8f6f470f-dbec-4a1f-8cff-b1575c7f58d9
+		summarizeBy: none
+		sourceColumn: output_price_per_1m
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column price_source
+		dataType: string
+		lineageTag: 20f557d3-81cf-42b6-8c37-6e3edb935968
+		summarizeBy: none
+		sourceColumn: price_source
+
+		annotation SummarizationSetBy = Automatic
+
+	column hf_repo
+		dataType: string
+		lineageTag: 14ddc624-66d7-4eb4-af8a-48fc6d340f09
+		summarizeBy: none
+		sourceColumn: hf_repo
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_wildchat
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 327be427-fda4-46cd-a09c-127665233c83
+		summarizeBy: none
+		sourceColumn: in_wildchat
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_arena
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6b2fce4f-1017-4790-a1c6-f62722e3348c
+		summarizeBy: none
+		sourceColumn: in_arena
+
+		annotation SummarizationSetBy = Automatic
+
+	column on_hf
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 010124a3-9072-48ea-a83b-4010ca00d224
+		summarizeBy: none
+		sourceColumn: on_hf
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_hf_variant
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: bb3e1d4a-267b-4165-9b88-fb6e1d370f13
+		summarizeBy: none
+		sourceColumn: is_hf_variant
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimModel = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents("C:\Users\viole\ai-dashboard\data\model\DimModel.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

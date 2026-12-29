@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "dasboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7ab75f97-9b35-4289-8e5d-b4901882aed5"
+  }
+}

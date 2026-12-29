@@ -1,0 +1,55 @@
+table DimOpponent
+	lineageTag: 2ecd300c-bb84-49e5-9853-55c945af2dfd
+
+	column opponent_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 6dea0aa2-f0c8-4349-9d07-dc36c719ab3d
+		summarizeBy: none
+		sourceColumn: opponent_key
+
+		annotation SummarizationSetBy = User
+
+	column opponent_model
+		dataType: string
+		lineageTag: 16169169-3aca-4ab8-91a2-e213601a3483
+		summarizeBy: none
+		sourceColumn: opponent_model
+
+		annotation SummarizationSetBy = Automatic
+
+	column opponent_provider
+		dataType: string
+		lineageTag: fd76a1d4-b73f-445b-83b4-ba9fea2cdf18
+		summarizeBy: none
+		sourceColumn: opponent_provider
+
+		annotation SummarizationSetBy = Automatic
+
+	column opponent_family
+		dataType: string
+		lineageTag: 9d6e00f9-f27e-4d68-bb94-40f06707d17d
+		summarizeBy: none
+		sourceColumn: opponent_family
+
+		annotation SummarizationSetBy = Automatic
+
+	column opponent_open_weights
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 56121e6c-74d8-4a9a-88d7-e7f60b1fdade
+		summarizeBy: none
+		sourceColumn: opponent_open_weights
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimOpponent = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents("C:\Users\viole\ai-dashboard\data\model\DimOpponent.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

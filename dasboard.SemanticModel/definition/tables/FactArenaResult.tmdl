@@ -1,0 +1,180 @@
+table FactArenaResult
+	lineageTag: 48187ae9-7e09-4e3c-b5b5-d9562560901c
+
+	column arena_result_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c5081a9d-e037-42e3-bb45-9da763c95c52
+		summarizeBy: none
+		sourceColumn: arena_result_key
+
+		annotation SummarizationSetBy = User
+
+	column vote_id
+		dataType: string
+		lineageTag: 1a8c0a18-998b-482e-b1e0-f849ed2e1e62
+		summarizeBy: none
+		sourceColumn: vote_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column evaluation_session_id
+		dataType: string
+		lineageTag: 51a1f762-0c9b-4add-9af7-5ee51cc3f1da
+		summarizeBy: none
+		sourceColumn: evaluation_session_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column evaluation_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d6e8d82-b2cc-46d4-b39f-a346c5a824c2
+		summarizeBy: sum
+		sourceColumn: evaluation_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column side
+		dataType: string
+		lineageTag: 1e4b36d8-1214-48f2-9143-06cff16dc0d9
+		summarizeBy: none
+		sourceColumn: side
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: fa6c1646-9c70-4ebf-9612-2ed08d272519
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_key
+		dataType: int64
+		formatString: 0
+		lineageTag: bd6e395d-731c-4f71-849f-7dfa988a6b17
+		summarizeBy: none
+		sourceColumn: model_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column opponent_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f6f5d4c2-314e-42c8-9933-d4ae37260ab2
+		summarizeBy: none
+		sourceColumn: opponent_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column language_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 807e4a86-91a4-4712-a034-df6d74f26d7a
+		summarizeBy: none
+		sourceColumn: language_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column prompt_type_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e382b05-e64e-4c9f-8abc-6b9f8bbeffbf
+		summarizeBy: none
+		sourceColumn: prompt_type_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column result
+		dataType: string
+		lineageTag: a5ea0850-decf-4fd6-8630-8807a49e08a4
+		summarizeBy: none
+		sourceColumn: result
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_code
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 92a8e382-44de-4264-9dac-040f69881b3e
+		summarizeBy: none
+		sourceColumn: is_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_math
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c00af91d-9f19-4e17-9a10-900955ffad29
+		summarizeBy: none
+		sourceColumn: is_math
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_creative_writing
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 28e868ac-3343-4d34-963b-e15cc4175a44
+		summarizeBy: none
+		sourceColumn: is_creative_writing
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_instruction_following
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: bad35aa9-47ca-4eea-b5bb-f61d9f72be36
+		summarizeBy: none
+		sourceColumn: is_instruction_following
+
+		annotation SummarizationSetBy = Automatic
+
+	column turns
+		dataType: int64
+		formatString: 0
+		lineageTag: bbfb23a3-61ca-4e1a-82e7-8cef8420bedc
+		summarizeBy: sum
+		sourceColumn: turns
+
+		annotation SummarizationSetBy = Automatic
+
+	column input_tokens
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ea0f3b7-6648-4f67-9c2e-4c2086054283
+		summarizeBy: sum
+		sourceColumn: input_tokens
+
+		annotation SummarizationSetBy = Automatic
+
+	column output_tokens
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b8ba95c-5024-4997-9119-6d9819397c1b
+		summarizeBy: sum
+		sourceColumn: output_tokens
+
+		annotation SummarizationSetBy = Automatic
+
+	column opponent_output_tokens
+		dataType: int64
+		formatString: 0
+		lineageTag: 09f36c0b-be10-4b37-971f-c26d4a75c193
+		summarizeBy: sum
+		sourceColumn: opponent_output_tokens
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactArenaResult = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents("C:\Users\viole\ai-dashboard\data\model\FactArenaResult.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

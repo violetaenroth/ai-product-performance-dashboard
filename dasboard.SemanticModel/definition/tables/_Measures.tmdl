@@ -1,0 +1,85 @@
+table _Measures
+	lineageTag: eae66937-f46a-4ffb-9bed-854cfc86a5a7
+
+	measure Conversations = COUNTROWS(FactConversation)
+		formatString: 0
+		displayFolder: Product health
+		lineageTag: eaf06abb-bdfd-4a41-8b3b-778ef1a13da1
+
+	measure 'Active Users' = DISTINCTCOUNTNOBLANK(FactConversation[user_key])
+		formatString: 0
+		displayFolder: Product health
+		lineageTag: 1410529c-a5f0-47fe-aa32-8674e5983f33
+
+	measure 'Avg Daily Active Users' = ```
+			
+			AVERAGEX(VALUES(FactConversation[date_key]), [Active Users])
+			
+			```
+		formatString: 0
+		displayFolder: Product health
+		lineageTag: 2b2ca2ca-b792-4dad-9e58-8e7ca3025c13
+
+	measure Stickiness =
+			
+			-- Daily active users / monthly active users
+			AVERAGEX (
+			    VALUES (DimDate[year_month]),
+			    DIVIDE ( [Avg Daily Active Users], [Active Users] )   -- in a month, Active Users = MAU
+			)
+		displayFolder: Product health
+		lineageTag: 96689e35-e071-4646-acd9-8c70e2f008d9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Turns' = AVERAGE(FactConversation[turns])
+		formatString: 0
+		displayFolder: Product health
+		lineageTag: 9433409c-31f3-4b0e-837d-cc921e15ea72
+
+	measure 'Conversations per User' = DIVIDE([Conversations], [Active Users])
+		displayFolder: Product health
+		lineageTag: 99519ad0-9bb2-4a62-9ee8-0dd7d83de26a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'One-Turn Conv %' =
+			
+			DIVIDE(CALCULATE([Conversations], FactConversation[turns] = 1), [Conversations])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Product health
+		lineageTag: 120148cc-46bb-4fa2-a741-b611870c59da
+
+	measure 'New Users' =
+			
+			VAR FirstDay = MIN(DimDate[date])
+			VAR LastDay  = MAX(DimDate[date])
+			RETURN
+			    CALCULATE (
+			        COUNTROWS(DimUser),
+			        DimUser[first_seen_date] >= FirstDay,
+			        DimUser[first_seen_date] <= LastDay
+			    )
+		formatString: 0
+		displayFolder: Product health
+		lineageTag: 9bc6fdb2-a242-4be1-bb08-891b89273368
+
+	column Column1
+		dataType: string
+		lineageTag: 5da2e80d-6971-4d6e-9681-c4bd0d482aa6
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

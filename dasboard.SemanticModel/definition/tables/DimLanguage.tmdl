@@ -1,0 +1,56 @@
+table DimLanguage
+	lineageTag: efbbf15a-c46d-4eef-83e6-69d7d96031ff
+
+	column language_key
+		dataType: int64
+		formatString: 0
+		lineageTag: aafe968f-ccce-40f7-894b-1556e53c3ae5
+		summarizeBy: none
+		sourceColumn: language_key
+
+		annotation SummarizationSetBy = User
+
+	column language_code
+		dataType: string
+		lineageTag: 671d1fef-ce53-4ad1-ae6a-9634b63970f5
+		summarizeBy: none
+		sourceColumn: language_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column language
+		dataType: string
+		lineageTag: 97f8e09c-e478-4533-824f-a7f475a67b2f
+		summarizeBy: none
+		sourceColumn: language
+
+		annotation SummarizationSetBy = Automatic
+
+	column language_group
+		dataType: string
+		lineageTag: ecac9b7c-f1e6-4083-9e13-a844e7d7e6d7
+		summarizeBy: none
+		sourceColumn: language_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column chars_per_token
+		dataType: double
+		lineageTag: 2e21dd7c-afa6-4253-bdb6-098cb217587a
+		summarizeBy: none
+		sourceColumn: chars_per_token
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition DimLanguage = m
+		mode: import
+		source =
+				let
+				    Origen = Parquet.Document(File.Contents("C:\Users\viole\ai-dashboard\data\model\DimLanguage.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

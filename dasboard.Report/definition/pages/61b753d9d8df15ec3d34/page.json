@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "61b753d9d8df15ec3d34",
+  "displayName": "Product overview",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920
+}
