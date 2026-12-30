@@ -1,0 +1,67 @@
+/// Where is a model better or worse than its own average?
+table 'Compare To'
+	lineageTag: 36633148-1b2e-45f6-b71d-d315d5598a29
+
+	calculationGroup
+		precedence: 20
+
+		calculationItem Selected = SELECTEDMEASURE()
+
+		calculationItem 'All prompt types' = CALCULATE(SELECTEDMEASURE(), REMOVEFILTERS (DimPromptType))
+
+		calculationItem 'Δ vs all prompt types' =
+				
+				VAR Selected = SELECTEDMEASURE()
+				VAR AllTypes = CALCULATE (SELECTEDMEASURE(), REMOVEFILTERS(DimPromptType))
+				RETURN
+				    IF (
+				        ISSELECTEDMEASURE([Is Top N], [Battle Rank]),
+				        Selected,
+				        IF (NOT ISBLANK(Selected) && NOT ISBLANK (AllTypes), Selected - AllTypes)
+				    )
+
+		calculationItem 'Δ vs all languages' =
+				
+				VAR Selected = SELECTEDMEASURE()
+				VAR AllLanguages = CALCULATE (SELECTEDMEASURE(), REMOVEFILTERS(DimLanguage))
+				RETURN
+				    IF (
+				        ISSELECTEDMEASURE([Is Top N], [Battle Rank]),
+				        Selected,
+				        IF (NOT ISBLANK(Selected) && NOT ISBLANK (AllLanguages), Selected - AllLanguages)
+				    )
+
+		calculationItem 'Δ vs English' = ```
+				
+				VAR Selected = SELECTEDMEASURE()
+				VAR English =CALCULATE(SELECTEDMEASURE(), DimLanguage[language_group] = "English")
+				RETURN
+				    IF (
+				        ISSELECTEDMEASURE([Is Top N], [Battle Rank]),
+				        Selected,
+				        IF (NOT ISBLANK(Selected) && NOT ISBLANK (English), Selected - English)
+				    )
+				
+				```
+
+	column 'Compare To'
+		dataType: string
+		lineageTag: 315dfc75-28fa-4a5b-8149-1075c9cbb951
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		formatString: 0
+		lineageTag: 06e55178-1c17-403d-b611-433a502b8938
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Compare To' = calculationGroup
+		mode: import
+

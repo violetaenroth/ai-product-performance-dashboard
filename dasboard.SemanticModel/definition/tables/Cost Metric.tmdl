@@ -1,0 +1,49 @@
+table 'Cost Metric'
+	lineageTag: 21217d90-96ab-40a3-8601-afe879431e9e
+
+	column 'Cost Metric'
+		lineageTag: 0fbd9a4f-a37d-426d-87b6-bf881600e659
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Cost Metric Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Cost Metric Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Metric Fields'
+		isHidden
+		lineageTag: d1808c7f-b387-447a-bc81-7bc18c75d055
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Cost Metric Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Metric Order'
+		isHidden
+		formatString: 0
+		lineageTag: 1591a5af-726e-4703-b64e-156e3d4dbcb4
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Cost Metric' = calculated
+		mode: import
+		source =
+				{
+				    ("Est. Cost (USD)", NAMEOF('_Measures'[Est. Cost (USD)]), 0),
+				    ("Cost per Conversation", NAMEOF('_Measures'[Est. Cost per Conversation]), 1),
+				    ("Cost per Active User", NAMEOF('_Measures'[Est. Cost per Active User]), 2)
+				}
+
+	annotation PBI_Id = fd0562e55e70438f8cdcc553936b6bd2
+

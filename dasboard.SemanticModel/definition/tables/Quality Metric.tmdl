@@ -1,0 +1,50 @@
+table 'Quality Metric'
+	lineageTag: 671db165-f279-43f0-9cb1-28aa9993d576
+
+	column 'Quality Metric'
+		lineageTag: c5f6c28d-4534-4da1-8ef4-531079d2753e
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Quality Metric Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Quality Metric Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quality Metric Fields'
+		isHidden
+		lineageTag: cd32195b-17ab-4049-ad10-5fdf8d8cc550
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Quality Metric Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quality Metric Order'
+		isHidden
+		formatString: 0
+		lineageTag: 34c08fe7-aadb-4e46-b141-03d8e71a01a4
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Quality Metric' = calculated
+		mode: import
+		source =
+				{
+				    ("Win Rate", NAMEOF('_Measures'[Win Rate (Min Sample)]), 0),
+				    ("Tie Rate", NAMEOF('_Measures'[Tie Rate]), 1),
+				    ("Both Bad Rate", NAMEOF('_Measures'[Both Bad Rate]), 2),
+				    ("Avg Output Tokens", NAMEOF('_Measures'[Avg Output Tokens]), 3)
+				}
+
+	annotation PBI_Id = cc57cdf1db3c434e8ce211dbeab3b4c1
+

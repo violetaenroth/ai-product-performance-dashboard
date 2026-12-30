@@ -30,6 +30,15 @@ ref table 'Engaged Threshold'
 ref table 'Heavy IP Threshold'
 ref table 'Min Battles'
 ref table 'Top N'
+ref table 'Usage Metric'
+ref table Breakdown
+ref table 'Quality Metric'
+ref table 'Quality Split'
+ref table 'Adoption Metric'
+ref table 'Cost Metric'
+ref table 'Traffic Scope'
+ref table 'Compare To'
+ref table 'Time Comparison'
 
 ref cultureInfo es-MX
 

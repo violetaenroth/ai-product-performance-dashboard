@@ -1,0 +1,50 @@
+table Breakdown
+	lineageTag: c75fbe24-f33c-4bb6-8bb4-e4455d2f40c5
+
+	column Breakdown
+		lineageTag: eac55b44-cbb7-4c2d-9ec4-9ed99b86b82a
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Breakdown Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Breakdown Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Breakdown Fields'
+		isHidden
+		lineageTag: e732589f-99f5-46b4-9053-bcf18899cb8d
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Breakdown Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Breakdown Order'
+		isHidden
+		formatString: 0
+		lineageTag: f84a25cc-0ef2-4639-92b4-0aa6ccaa0b10
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Breakdown = calculated
+		mode: import
+		source =
+				{
+				    ("Language", NAMEOF('DimLanguage'[language_group]), 0),
+				    ("Country", NAMEOF('DimCountry'[country]), 1),
+				    ("Model", NAMEOF('DimModel'[model_name]), 2),
+				    ("Cohort month", NAMEOF('DimUser'[cohort_month]), 3)
+				}
+
+	annotation PBI_Id = 7fa8eaca839147789b3b3955e7d54a32
+

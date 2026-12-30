@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "d5f686f65594c00d002d",
+  "displayName": "Calc group check",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "8a5b915530928de4a3e8",
+      "target": "11ca1beab08a8606a91b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eb7018ba0aea81e89324",
+      "target": "11ca1beab08a8606a91b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f4c7a049198d54912883",
+      "target": "8a5b915530928de4a3e8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f4c7a049198d54912883",
+      "target": "eb7018ba0aea81e89324",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f4c7a049198d54912883",
+      "target": "02f88d390d25394505b5",
+      "type": "NoFilter"
+    }
+  ]
+}

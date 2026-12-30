@@ -1,0 +1,40 @@
+/// Does this hold without the heavy IPs?
+table 'Traffic Scope'
+	lineageTag: e7332c5f-f22c-4363-96a2-398988c16f6f
+
+	calculationGroup
+		precedence: 10
+
+		calculationItem 'All Traffic' = SELECTEDMEASURE()
+
+		calculationItem 'Excl. heavy IPs' =
+				
+				VAR T = SELECTEDVALUE ( 'Heavy IP Threshold'[Heavy IP Threshold], 500 )
+				RETURN CALCULATE ( SELECTEDMEASURE (), DimUser[conversations] < T )
+
+		calculationItem 'Heavy IPs only' =
+				
+				VAR T = SELECTEDVALUE ( 'Heavy IP Threshold'[Heavy IP Threshold], 500 )
+				RETURN CALCULATE ( SELECTEDMEASURE (), DimUser[conversations] >= T )
+
+	column 'Traffic Scope'
+		dataType: string
+		lineageTag: 19e0441d-7bc3-4831-8364-0cce78552506
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		formatString: 0
+		lineageTag: 64e5d7e2-8b09-4cf6-b9f8-61fb96ccd01e
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Traffic Scope' = calculationGroup
+		mode: import
+

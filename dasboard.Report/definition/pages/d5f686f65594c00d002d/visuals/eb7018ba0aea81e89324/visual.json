@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "eb7018ba0aea81e89324",
+  "position": {
+    "x": 490.60239182270203,
+    "y": 397.4787896711706,
+    "z": 4,
+    "height": 220,
+    "width": 584,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "listSlicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Min Battles"
+                    }
+                  },
+                  "Property": "Min Battles"
+                }
+              },
+              "queryRef": "Min Battles.Min Battles",
+              "nativeQueryRef": "Min Battles",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

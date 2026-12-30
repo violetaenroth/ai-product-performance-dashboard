@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "851688add63cebc75928",
+  "position": {
+    "x": 1110.6693037097282,
+    "y": 406.56401914936879,
+    "z": 6,
+    "height": 220,
+    "width": 584,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "listSlicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Compare To"
+                    }
+                  },
+                  "Property": "Compare To"
+                }
+              },
+              "queryRef": "Compare To.Compare To",
+              "nativeQueryRef": "Compare To",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

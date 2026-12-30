@@ -1,0 +1,53 @@
+table 'Usage Metric'
+	lineageTag: 76c335ff-06b9-45c5-92ec-faab4d8208de
+
+	column 'Usage Metric'
+		lineageTag: f4e3e2ff-2d5f-477f-a719-41e8a2d3a0d4
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Usage Metric Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Usage Metric Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Usage Metric Fields'
+		isHidden
+		lineageTag: 8e8f19c4-34f6-46aa-ad54-fc479352097b
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Usage Metric Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Usage Metric Order'
+		isHidden
+		formatString: 0
+		lineageTag: 4e7477e5-92a7-41b7-9ab8-8cf3b9cd1b54
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Usage Metric' = calculated
+		mode: import
+		source =
+				{
+				    ("Conversations", NAMEOF('_Measures'[Conversations]), 0),
+				    ("Active Users", NAMEOF('_Measures'[Active Users]), 1),
+				    ("Avg Daily Active Users", NAMEOF('_Measures'[Avg Daily Active Users]), 2),
+				    ("Conversations per User", NAMEOF('_Measures'[Conversations per User]), 3),
+				    ("Engaged Conv %", NAMEOF('_Measures'[Engaged Conv %]), 4),
+				    ("One-Turn Conv %", NAMEOF('_Measures'[One-Turn Conv %]), 5),
+				    ("Avg Turns", NAMEOF('_Measures'[Avg Turns]), 6)
+				}
+
+	annotation PBI_Id = 3642aa61c0ce473cab5a3a3e65646e5e
+

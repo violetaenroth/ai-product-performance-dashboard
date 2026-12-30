@@ -1,0 +1,49 @@
+table 'Adoption Metric'
+	lineageTag: 94c1167f-5310-4bd3-ac48-e796c80c36b1
+
+	column 'Adoption Metric'
+		lineageTag: 7cbc7fd2-abc7-49b0-a970-991f61845927
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Adoption Metric Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Adoption Metric Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Adoption Metric Fields'
+		isHidden
+		lineageTag: e1689953-6660-4f3d-9d77-45f6f392ebe8
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Adoption Metric Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Adoption Metric Order'
+		isHidden
+		formatString: 0
+		lineageTag: a6971954-2404-49cd-8039-e20e337c2465
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Adoption Metric' = calculated
+		mode: import
+		source =
+				{
+				    ("Downloads (30d)", NAMEOF('_Measures'[Downloads (30d)]), 0),
+				    ("Likes", NAMEOF('_Measures'[Likes]), 1),
+				    ("Download Share", NAMEOF('_Measures'[Download Share]), 2)
+				}
+
+	annotation PBI_Id = 9e91175e29f44043b336645cf77b7ec3
+

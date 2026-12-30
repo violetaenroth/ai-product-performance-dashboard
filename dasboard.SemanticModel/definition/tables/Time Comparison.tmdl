@@ -1,0 +1,64 @@
+/// How did this change since last month?
+table 'Time Comparison'
+	lineageTag: 8ed8ac7e-78d6-4a1b-935d-0b0ac782c361
+
+	calculationGroup
+		precedence: 30
+
+		calculationItem Current = SELECTEDMEASURE()
+
+		calculationItem 'Previous month' = CALCULATE(SELECTEDMEASURE(), DATEADD(DimDate[date], -1, MONTH ))
+
+		calculationItem 'MoM Δ' =
+				
+				VAR Selected = SELECTEDMEASURE()
+				VAR Previous = CALCULATE(SELECTEDMEASURE(), DATEADD(DimDate[date], -1, MONTH ))
+				RETURN
+				    IF (
+				        ISSELECTEDMEASURE([Is Top N], [Battle Rank]),
+				        Selected,
+				        IF (NOT ISBLANK(Selected) && NOT ISBLANK (Previous), Selected - Previous)
+				    )
+
+		calculationItem 'MoM %' =
+				
+				VAR Selected = SELECTEDMEASURE()
+				VAR Previous = CALCULATE(SELECTEDMEASURE(), DATEADD(DimDate[date], -1, MONTH ))
+				RETURN
+				    SWITCH (
+				        TRUE(),
+				        ISSELECTEDMEASURE([Is Top N], [Battle Rank]), Selected,
+				        ISSELECTEDMEASURE([Stickiness], [Engaged Conv %], [One-Turn Conv %]), BLANK(),
+				        NOT ISBLANK(Selected) && NOT ISBLANK(Previous), DIVIDE(Selected - Previous, Previous)
+				    )
+
+			formatStringDefinition = "0.0%"
+
+		calculationItem '7-day rolling avg' =
+				
+				IF (
+				    NOT ISBLANK(SELECTEDMEASURE()),
+				    AVERAGEX(DATESINPERIOD(DimDate[date], MAX(DimDate[date]), -7, DAY), SELECTEDMEASURE())
+				)
+
+	column 'Time Comparison'
+		dataType: string
+		lineageTag: 2a9bcf1b-03c3-45cc-80ff-783ed1841545
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		formatString: 0
+		lineageTag: 389dfcaa-3860-453b-84e5-77950e208dd4
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Time Comparison' = calculationGroup
+		mode: import
+

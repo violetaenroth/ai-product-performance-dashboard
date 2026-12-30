@@ -1,0 +1,49 @@
+table 'Quality Split'
+	lineageTag: 3575174e-7da1-4b9e-8cfe-d259963c0811
+
+	column 'Quality Split'
+		lineageTag: 8f3d9b39-d38c-468b-bd32-a48c3988757a
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Quality Split Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Quality Split Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quality Split Fields'
+		isHidden
+		lineageTag: fbd2a5d6-ac04-4449-846b-62382159eb99
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Quality Split Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quality Split Order'
+		isHidden
+		formatString: 0
+		lineageTag: 1956e3c5-eeb0-4f44-a901-9215f5e96509
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Quality Split' = calculated
+		mode: import
+		source =
+				{
+				    ("Prompt type", NAMEOF('DimPromptType'[prompt_type]), 0),
+				    ("Language", NAMEOF('DimLanguage'[language_group]), 1),
+				    ("Opponent provider", NAMEOF('DimOpponent'[opponent_provider]), 2)
+				}
+
+	annotation PBI_Id = dcba7428b5b14260b24ff27351b9796a
+

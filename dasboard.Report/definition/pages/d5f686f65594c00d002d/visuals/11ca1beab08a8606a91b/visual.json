@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "11ca1beab08a8606a91b",
+  "position": {
+    "x": 104.48013899927913,
+    "y": 138.54974954252233,
+    "z": 0,
+    "height": 220.316814846306,
+    "width": 583.72599397423346,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Traffic Scope"
+                    }
+                  },
+                  "Property": "Traffic Scope"
+                }
+              },
+              "queryRef": "Traffic Scope.Traffic Scope",
+              "nativeQueryRef": "Traffic Scope"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Conversations"
+                }
+              },
+              "queryRef": "_Measures.Conversations",
+              "nativeQueryRef": "Conversations"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Active Users"
+                }
+              },
+              "queryRef": "_Measures.Active Users",
+              "nativeQueryRef": "Active Users"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "One-Turn Conv %"
+                }
+              },
+              "queryRef": "_Measures.One-Turn Conv %",
+              "nativeQueryRef": "One-Turn Conv %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

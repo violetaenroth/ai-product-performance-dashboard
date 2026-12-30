@@ -1,0 +1,111 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "d32c4ab110458634ab51",
+  "position": {
+    "x": 1519.5046302286464,
+    "y": 760.88796879909808,
+    "z": 11,
+    "height": 288.45603593279236,
+    "width": 399.75009704072016
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimPromptType"
+                    }
+                  },
+                  "Property": "prompt_type"
+                }
+              },
+              "queryRef": "DimPromptType.prompt_type",
+              "nativeQueryRef": "Prompt type",
+              "active": true,
+              "displayName": "Prompt type"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Quality Split"
+                    }
+                  },
+                  "Property": "Quality Split"
+                }
+              },
+              "index": 0,
+              "length": 1
+            }
+          ]
+        },
+        "Series": {
+          "projections": []
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Both Bad Rate"
+                }
+              },
+              "queryRef": "_Measures.Both Bad Rate",
+              "nativeQueryRef": "Both Bad Rate",
+              "displayName": "Both Bad Rate"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Quality Metric"
+                    }
+                  },
+                  "Property": "Quality Metric"
+                }
+              },
+              "index": 0,
+              "length": 1
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Both Bad Rate"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
